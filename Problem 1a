@@ -56,7 +56,8 @@ class Locker:
         else:
             status = "open"
 
-        return f"Locker {self.name}: {status}
+        return f"Locker {self.name}: {status}"
+
 box = Locker("A12", 4410)
 print(box)
 print(box.is_closed())
