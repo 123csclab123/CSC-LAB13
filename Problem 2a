@@ -35,3 +35,12 @@ class Garage:
             status = "closed"
 
         return f"Garage {self.name}: {self.__cars} cars, {status}"
+g = Garage("G1", 2)
+print(g)
+print(g.is_open())
+print(g.get_cars())
+print(g.get_moves())
+g.close_door()
+g.open_door()
+g.open_door()
+print(g)
