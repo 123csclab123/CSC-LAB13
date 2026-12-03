@@ -1,0 +1,43 @@
+rows = []
+sold = {}
+kinds = {}
+big = []
+
+try:
+    with open("snacks.txt", "r") as file:
+        for line in file:
+            fields = line.strip().split(",")
+
+            name = fields[0]
+            snack = fields[1]
+
+            try:
+                amount = int(fields[2])
+            except ValueError:
+                continue
+
+            row = {"name": name,"snack": snack,"amount": amount}
+
+            rows.append(row)
+
+            sold[name] = amount
+
+            if snack not in kinds:
+                kinds[snack] = []
+
+            kinds[snack].append(name)
+
+            if amount >= 3:
+                big.append(name)
+
+    print(len(rows))
+    print("Sold:", sold)
+    print("Kinds:", kinds)
+    print(len(kinds["chips"]))
+
+    with open("big.txt", "w") as file:
+        for name in big:
+            file.write(name + "\n")
+
+except FileNotFoundError:
+    print("File not found.")
