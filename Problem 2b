@@ -74,6 +74,8 @@ class Garage:
             status = "closed"
 
         return f"Garage {self.name}: {self.__cars} cars, {status}"
+ g=Garage('A',3)
+ g.open_door()
  print ( g.can_enter (1) )
  print ( g.can_enter (5) )
  g.enter (1)
