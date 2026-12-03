@@ -57,4 +57,11 @@ class Locker:
             status = "open"
 
         return f"Locker {self.name}: {status}
-        
+box = Locker("A12", 4410)
+print(box)
+print(box.is_closed())
+print(box.get_wrong())
+print(box.is_stuck())
+box.close()
+box.set_pin(1000)
+print(box)        
